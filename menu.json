@@ -1,10 +1,35 @@
 {
-  "name": "Your Restaurant Name",
-  "info": "Address · Phone",
+  "name": "Abuz for all",
+  "info": "Pune , Hinjewadi",
   "items": [
-    { "category": "Starters", "name": "Sample: Veg Cutlet", "price": 60, "veg": true, "inStock": true },
-    { "category": "Main Course", "name": "Sample: Chicken Curry", "price": 180, "veg": false, "inStock": true },
-    { "category": "Main Course", "name": "Sample: Appam", "price": 15, "veg": true, "inStock": true },
-    { "category": "Drinks", "name": "Sample: Lime Juice", "price": 30, "veg": true, "inStock": false }
+    {
+      "category": "Starters",
+      "name": "Sample: Veg Cutlet",
+      "price": 60,
+      "veg": true,
+      "inStock": true,
+      "image": "images/1798709594744-jsvbc.jpg"
+    },
+    {
+      "category": "Main Course",
+      "name": "Sample: Chicken Curry",
+      "price": 180,
+      "veg": false,
+      "inStock": true
+    },
+    {
+      "category": "Main Course",
+      "name": "Sample: Appam",
+      "price": 15,
+      "veg": true,
+      "inStock": true
+    },
+    {
+      "category": "Drinks",
+      "name": "Sample: Lime Juice",
+      "price": 30,
+      "veg": true,
+      "inStock": false
+    }
   ]
 }
