@@ -19,7 +19,8 @@
       "price": 40,
       "veg": true,
       "inStock": true,
-      "desc": "White rice puttu in Kerala style."
+      "desc": "White rice puttu in Kerala style.",
+      "image": "images/1798711442254-z7elf.jpg"
     },
     {
       "category": "Main Course",
@@ -27,7 +28,8 @@
       "price": 15,
       "veg": true,
       "inStock": false,
-      "desc": "Kerala style appam."
+      "desc": "Kerala style appam.",
+      "image": "images/1798711484283-cyhkr.jpg"
     },
     {
       "category": "Main Course",
