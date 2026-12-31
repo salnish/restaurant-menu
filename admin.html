@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Owner login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Owner panel</h1></header>
+  <main>
+    <form id="login">
+      <label>Access token <input id="token" type="password" required></label>
+      <button>Log in</button>
+    </form>
+    <div id="editor" hidden>
+      <label>Restaurant name <input id="rname"></label>
+      <label>Address and phone <input id="rinfo"></label>
+      <div id="items"></div>
+      <button type="button" id="add">+ Add item</button>
+      <button type="button" id="save">Save menu</button>
+      <button type="button" id="logout">Log out</button>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
