@@ -10,7 +10,7 @@
       "name": "Ney Pathiri",
       "price": 15,
       "veg": true,
-      "inStock": true,
+      "inStock": false,
       "desc": "Rice, onion, jeera and coconut."
     },
     {
@@ -26,7 +26,7 @@
       "name": "Appam",
       "price": 15,
       "veg": true,
-      "inStock": true,
+      "inStock": false,
       "desc": "Kerala style appam."
     },
     {
