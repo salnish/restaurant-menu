@@ -1,10 +1,329 @@
 {
-  "name": "Your Restaurant Name",
-  "info": "Address · Phone",
+  "name": "ABÜZ",
+  "info": "Kerala food, for all",
+  "phone": "",
+  "whatsapp": "",
+  "partyMenu": "",
   "items": [
-    { "category": "Starters", "name": "Sample: Veg Cutlet", "price": 60, "veg": true, "inStock": true },
-    { "category": "Main Course", "name": "Sample: Chicken Curry", "price": 180, "veg": false, "inStock": true },
-    { "category": "Main Course", "name": "Sample: Appam", "price": 15, "veg": true, "inStock": true },
-    { "category": "Drinks", "name": "Sample: Lime Juice", "price": 30, "veg": true, "inStock": false }
+    {
+      "category": "Main Course",
+      "name": "Ney Pathiri",
+      "price": 15,
+      "veg": true,
+      "inStock": true,
+      "desc": "Rice, onion, jeera and coconut."
+    },
+    {
+      "category": "Main Course",
+      "name": "Puttu (1 piece)",
+      "price": 40,
+      "veg": true,
+      "inStock": true,
+      "desc": "White rice puttu in Kerala style."
+    },
+    {
+      "category": "Main Course",
+      "name": "Appam",
+      "price": 15,
+      "veg": true,
+      "inStock": true,
+      "desc": "Kerala style appam."
+    },
+    {
+      "category": "Main Course",
+      "name": "Nool Porotta",
+      "price": 20,
+      "veg": true,
+      "inStock": true,
+      "desc": "Kerala style nool porotta."
+    },
+    {
+      "category": "Main Course",
+      "name": "Kadala Curry (Chana)",
+      "price": 60,
+      "veg": true,
+      "inStock": true,
+      "desc": "Kadala curry in Kerala style (250 ml)."
+    },
+    {
+      "category": "Main Course",
+      "name": "Chicken Roast",
+      "price": 140,
+      "veg": false,
+      "inStock": true,
+      "desc": "Abuz special fry (250 ml)."
+    },
+    {
+      "category": "Main Course",
+      "name": "Chicken Fry (Semi Gravy)",
+      "price": 100,
+      "veg": false,
+      "inStock": true,
+      "desc": "Abuz special fry in medium gravy (250 ml)."
+    },
+    {
+      "category": "Main Course",
+      "name": "Chicken Curry",
+      "price": 80,
+      "veg": false,
+      "inStock": true,
+      "desc": "Abuz special curry (250 ml)."
+    },
+    {
+      "category": "Main Course",
+      "name": "Double Omelette",
+      "price": 50,
+      "veg": false,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Poth (Buff)",
+      "name": "Poth Roast",
+      "price": 180,
+      "veg": false,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Poth (Buff)",
+      "name": "Poth Biryani",
+      "price": 180,
+      "veg": false,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Poth (Buff)",
+      "name": "Poth Curry",
+      "price": 160,
+      "veg": false,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Meals",
+      "name": "Kerala Meal",
+      "price": 100,
+      "veg": true,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Fish Fry",
+      "name": "Ayela",
+      "price": null,
+      "veg": false,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Fish Fry",
+      "name": "Mullen (Poni)",
+      "price": null,
+      "veg": false,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Fish Fry",
+      "name": "Ney Meen",
+      "price": null,
+      "veg": false,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Pickles",
+      "name": "Pineapple",
+      "price": 15,
+      "veg": true,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Pickles",
+      "name": "Carrot",
+      "price": 10,
+      "veg": true,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Pickles",
+      "name": "Cucumber",
+      "price": 10,
+      "veg": true,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Pickles",
+      "name": "Amla (Nellika)",
+      "price": 10,
+      "veg": true,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Pickles",
+      "name": "Mango",
+      "price": 10,
+      "veg": true,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Rice Items",
+      "name": "Thalassery Chicken Biryani",
+      "price": 140,
+      "veg": false,
+      "inStock": true,
+      "desc": "Abuz special Thalassery biryani."
+    },
+    {
+      "category": "Rice Items",
+      "name": "Fish Biryani",
+      "price": 280,
+      "veg": false,
+      "inStock": true,
+      "desc": "Abuz special fish biryani."
+    },
+    {
+      "category": "Rice Items",
+      "name": "Ghee Rice",
+      "price": 70,
+      "veg": true,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Recommended",
+      "name": "Ney Pathiri (2 nos) + Chicken Fry",
+      "price": 130,
+      "veg": false,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Recommended",
+      "name": "Chicken Roll + Avil Milk",
+      "price": 65,
+      "veg": false,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Hot Mixing Dishes",
+      "name": "Chicken Puttu Mix",
+      "price": 130,
+      "veg": false,
+      "inStock": true,
+      "desc": "Puttu mixed with Abuz chicken curry and egg."
+    },
+    {
+      "category": "Hot Mixing Dishes",
+      "name": "Ney Pathiri Mix",
+      "price": 130,
+      "veg": false,
+      "inStock": true,
+      "desc": "Pathiri mixed with Abuz chicken curry and egg."
+    },
+    {
+      "category": "Drinks",
+      "name": "Avil Milk",
+      "price": 50,
+      "veg": true,
+      "inStock": true,
+      "desc": "Banana, poha, peanut and sugar."
+    },
+    {
+      "category": "Drinks",
+      "name": "Kannur Cocktail",
+      "price": 90,
+      "veg": true,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Drinks",
+      "name": "Sithaphal Shake",
+      "price": 90,
+      "veg": true,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Drinks",
+      "name": "Kadi Shake",
+      "price": 90,
+      "veg": true,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Drinks",
+      "name": "Apple Shake",
+      "price": 90,
+      "veg": true,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Drinks",
+      "name": "Custard Fruit Salad",
+      "price": 70,
+      "veg": true,
+      "inStock": true,
+      "desc": ""
+    },
+    {
+      "category": "Snacks",
+      "name": "Illa Ada",
+      "price": 40,
+      "veg": true,
+      "inStock": true,
+      "desc": "Rice flour stuffed with jaggery and coconut, steamed in banana leaf."
+    },
+    {
+      "category": "Snacks",
+      "name": "Chicken Cutlet (2 nos)",
+      "price": 40,
+      "veg": false,
+      "inStock": true,
+      "desc": "Chicken, potato and more."
+    },
+    {
+      "category": "Snacks",
+      "name": "Chicken Samosa (2 nos)",
+      "price": 30,
+      "veg": false,
+      "inStock": true,
+      "desc": "Chicken special masala."
+    },
+    {
+      "category": "Snacks",
+      "name": "Kai Pola",
+      "price": 20,
+      "veg": false,
+      "inStock": true,
+      "desc": "Banana, egg and sugar."
+    },
+    {
+      "category": "Snacks",
+      "name": "Chicken Roll",
+      "price": 25,
+      "veg": false,
+      "inStock": true,
+      "desc": "Chicken masala and cheese."
+    },
+    {
+      "category": "Snacks",
+      "name": "Pazham Pori (3 nos)",
+      "price": 30,
+      "veg": true,
+      "inStock": true,
+      "desc": "Banana with maida flour."
+    }
   ]
 }

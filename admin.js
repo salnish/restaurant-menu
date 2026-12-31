@@ -17,6 +17,7 @@ async function open() {
     sessionStorage.setItem('token', token);
     $('rname').value = menu.name;
     $('rinfo').value = menu.info;
+    for (const k of ['phone', 'whatsapp', 'partyMenu']) $(k).value = menu[k] || '';
     render();
     $('login').hidden = true;
     $('editor').hidden = false;
@@ -36,9 +37,9 @@ function field(item, key, label, type) {
     wrap.className = 'check';
     wrap.append(input, ' ' + label);
   } else {
-    input.value = item[key];
+    input.value = item[key] ?? '';
     if (type === 'number') input.min = 0;
-    input.oninput = () => { item[key] = type === 'number' ? Number(input.value) : input.value; };
+    input.oninput = () => { item[key] = type !== 'number' ? input.value : input.value === '' ? null : Number(input.value); };
     wrap.append(label, input);
   }
   return wrap;
@@ -107,10 +108,17 @@ function photo(item) {
   return box;
 }
 
+const opened = new WeakSet();
+
 function render() {
   $('items').textContent = '';
   menu.items.forEach((item, i) => {
-    const card = document.createElement('fieldset');
+    const card = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = (item.name || 'New item') + (item.inStock ? '' : ' (out of stock)');
+    card.open = opened.has(item);
+    card.ontoggle = () => { card.open ? opened.add(item) : opened.delete(item); };
+    card.append(summary);
     const del = document.createElement('button');
     del.type = 'button';
     del.textContent = 'Delete';
@@ -118,7 +126,8 @@ function render() {
     card.append(
       field(item, 'name', 'Item', 'text'),
       field(item, 'category', 'Category', 'text'),
-      field(item, 'price', 'Price (₹)', 'number'),
+      field(item, 'price', 'Price (₹), blank = Ask price', 'number'),
+      field(item, 'desc', 'Description', 'text'),
       field(item, 'veg', 'Veg', 'checkbox'),
       field(item, 'inStock', 'In stock', 'checkbox'),
       photo(item),
@@ -131,6 +140,7 @@ function render() {
 async function save() {
   menu.name = $('rname').value.trim();
   menu.info = $('rinfo').value.trim();
+  for (const k of ['phone', 'whatsapp', 'partyMenu']) menu[k] = $(k).value.trim();
   if (menu.items.some(i => !i.name.trim() || !i.category.trim())) return status('Every item needs a name and category.');
 
   $('save').disabled = true;
@@ -156,7 +166,7 @@ async function save() {
 }
 
 $('login').onsubmit = e => { e.preventDefault(); token = $('token').value.trim(); open(); };
-$('add').onclick = () => { menu.items.push({ category: '', name: '', price: 0, veg: true, inStock: true }); render(); };
+$('add').onclick = () => { const item = { category: '', name: '', price: null, veg: true, inStock: true }; menu.items.push(item); opened.add(item); render(); };
 $('save').onclick = save;
 $('logout').onclick = () => { sessionStorage.removeItem('token'); location.reload(); };
 

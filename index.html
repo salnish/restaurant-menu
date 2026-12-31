@@ -2,13 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Menu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fecd4c">
+  <title>ABÜZ | Menu</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header><h1 id="name">Menu</h1><p id="info"></p></header>
+<body class="shop">
+  <header class="hero"><img src="logo.jpg" alt="ABÜZ for all" width="900" height="345"><h1 id="name" class="sr">Menu</h1><p id="info"></p></header>
+  <div class="bar">
+    <input id="search" type="search" placeholder="Search dishes…" aria-label="Search dishes">
+    <button id="vegonly" type="button" aria-pressed="false">Veg only</button>
+    <nav id="tabs" aria-label="Categories"></nav>
+  </div>
   <main id="menu">Loading…</main>
+  <footer id="order"></footer>
   <script src="app.js"></script>
 </body>
 </html>
