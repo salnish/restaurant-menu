@@ -44,6 +44,69 @@ function field(item, key, label, type) {
   return wrap;
 }
 
+const previews = {}; // shows new photos before GitHub Pages republishes
+let uploading = 0;
+
+async function shrink(file) {
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, 600 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * scale);
+  c.height = Math.round(bmp.height * scale);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.75);
+}
+
+async function upload(item, file) {
+  uploading++;
+  $('save').disabled = true;
+  status('Uploading photo…');
+  try {
+    const data = await shrink(file);
+    const path = `images/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;
+    const res = await fetch(API.replace('menu.json', path), {
+      method: 'PUT',
+      headers: headers(),
+      body: JSON.stringify({ message: 'Add photo', content: data.split(',')[1] })
+    });
+    if (!res.ok) throw new Error('Photo upload failed. Try again.');
+    previews[path] = data;
+    item.image = path;
+    render();
+    status('Photo added. Tap "Save menu" to publish it.');
+  } catch (e) {
+    status(e.message);
+  } finally {
+    if (--uploading === 0) $('save').disabled = false;
+  }
+}
+
+function photo(item) {
+  const box = document.createElement('div');
+  if (item.image) {
+    const img = document.createElement('img');
+    img.className = 'thumb';
+    img.alt = item.name;
+    img.src = previews[item.image] || item.image;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'Remove photo';
+    remove.onclick = () => { delete item.image; render(); };
+    box.append(img, remove);
+  }
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.onchange = () => { if (input.files[0]) upload(item, input.files[0]); };
+  label.append(item.image ? 'Change photo' : 'Add photo', input);
+  box.append(label);
+  return box;
+}
+
 function render() {
   $('items').textContent = '';
   menu.items.forEach((item, i) => {
@@ -58,6 +121,7 @@ function render() {
       field(item, 'price', 'Price (₹)', 'number'),
       field(item, 'veg', 'Veg', 'checkbox'),
       field(item, 'inStock', 'In stock', 'checkbox'),
+      photo(item),
       del
     );
     $('items').append(card);
@@ -87,7 +151,7 @@ async function save() {
   } catch (e) {
     status(e.message);
   } finally {
-    $('save').disabled = false;
+    $('save').disabled = uploading > 0;
   }
 }
 

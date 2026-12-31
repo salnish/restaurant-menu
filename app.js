@@ -27,7 +27,14 @@ async function load() {
       const row = el('div', undefined, 'row' + (item.inStock ? '' : ' out'));
       const label = el('span');
       label.append(el('i', '●', item.veg ? 'veg' : 'nonveg'), ' ' + item.name);
-      label.firstChild.title = item.veg ? 'Veg' : 'Non-veg';
+      label.querySelector('i').title = item.veg ? 'Veg' : 'Non-veg';
+      if (item.image) {
+        const img = el('img', undefined, 'thumb');
+        img.loading = 'lazy';
+        img.alt = item.name;
+        img.src = item.image;
+        label.prepend(img);
+      }
       row.append(label, el('b', item.inStock ? '₹' + item.price : 'Out of stock'));
       sections[item.category].append(row);
     }
